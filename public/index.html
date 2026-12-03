@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tohnna Calendar</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash">
+  <svg viewBox="0 0 120 120" width="130" height="130" aria-label="Calendar 25">
+    <rect x="10" y="18" width="100" height="92" rx="16" fill="#fff"/>
+    <path d="M10 34a16 16 0 0 1 16-16h68a16 16 0 0 1 16 16v14H10z" fill="#e11d48"/>
+    <rect x="34" y="8" width="8" height="20" rx="4" fill="#1e1b4b"/><rect x="78" y="8" width="8" height="20" rx="4" fill="#1e1b4b"/>
+    <text x="60" y="97" text-anchor="middle" font-size="46" font-weight="800" fill="#1e1b4b" font-family="system-ui,sans-serif">25</text>
+  </svg>
+  <h2>TOHNNA CORPORATION</h2><p>Calendar</p><div class="bar"><i></i></div>
+</div>
+<div class="app">
+  <header>
+    <div class="brand"><b>Tohnna</b> Calendar</div>
+    <div class="nav"><button id="prev">&lsaquo;</button><h1 id="title"></h1><button id="next">&rsaquo;</button><button id="today" class="ghost">Today</button></div>
+    <div class="tools"><input id="search" type="search" placeholder="Search ( / )"><select id="filter"><option value="">All</option></select>
+      <button id="theme" class="ghost" title="Theme">&#9680;</button><a id="export" class="btn ghost" href="/api/export.ics">Export .ics</a></div>
+  </header>
+  <div class="layout">
+    <section><div class="grid weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="days" class="grid"></div><div id="stats"></div></section>
+    <aside>
+      <h2 id="selected"></h2>
+      <form id="form"><input id="f-title" placeholder="Event title" maxlength="100" required>
+        <div class="row"><input id="f-time" type="time"><select id="f-cat"></select></div>
+        <textarea id="f-notes" placeholder="Notes" maxlength="500" rows="2"></textarea>
+        <div class="row"><button id="f-save">Add event</button><button type="button" id="f-cancel" class="ghost" hidden>Cancel</button></div></form>
+      <ul id="list"></ul><p id="error"></p>
+    </aside>
+  </div>
+</div>
+<script src="app.js"></script>
+</body></html>
